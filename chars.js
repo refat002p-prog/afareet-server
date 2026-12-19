@@ -10,7 +10,8 @@ const KIDS=[
  {id:'tasneem',robeG:1,name:'تسنيم',nick:'القطة',age:12,about:'شقراء وبثوبها المطرّز، ما حدا بسمع مشيتها',sp:1.04,quiet:1.6,bag:4,arm:1,skin:'#efc6a8',hair:'braids',hc:'#dcb050',top:'thobe',c1:'#a51c2c',c2:'#f5ecd8',pants:'#f5ecd8',shoe:'#8a2a2a',band:1,scale:.96},
  {id:'rania',robeG:1,name:'رانيا',nick:'الفصعونة',age:5,about:'عمرها 5 سنين، سمراء وزغيرة وبتتخبّى بأي زاوية',sp:1,quiet:1.3,hide:.5,bag:2,arm:.8,skin:'#aa7347',hair:'puffs',hc:'#140d0a',top:'dots',c1:'#f0b020',c2:'#fff6e0',pants:'#e0607e',shoe:'#e0607e',head:1.32,wide:1.08,legs:.31,scale:.74},
  {id:'adam',name:'آدم',nick:'البدوي',age:4,about:'أزغر واحد بالشلّة، بفروته ما حدا بلاحظه، وإذا انمسك بعيّط',sp:.99,quiet:1.35,hide:.42,bag:2,arm:.75,skin:'#f8dcc6',hair:'none',hc:'#0b0a0d',top:'solid',c1:'#3d6f9a',c2:'#f6edda',pants:'#2f3442',shoe:'#5a3a24',farwa:1,head:1.4,wide:1.1,legs:.3,scale:.7,slv:'#4a2f22'},
- {id:'sobha',robeG:1,name:'صبحة',nick:'الباردة',age:13,about:'ما بتضحك وما بتخاف. هادية كثير، وإذا انمسكت عادي عندها',sp:1.02,quiet:1.5,hide:.8,bag:4,arm:1.15,skin:'#ecc9ae',hair:'none',hc:'#1a1416',cap:'#4a2338',top:'sobha',c1:'#7c2f4a',c2:'#8d93a3',pants:'#20242e',shoe:'#17151a',serious:1,brow:.03,cold:1,legs:.38,head:1.12,wide:.98,scale:1,slv:'#33262b'}];
+ {id:'sobha',robeG:1,name:'صبحة',nick:'الباردة',age:13,about:'ما بتضحك وما بتخاف. هادية كثير، وإذا انمسكت عادي عندها',sp:1.02,quiet:1.5,hide:.8,bag:4,arm:1.15,skin:'#ecc9ae',hair:'none',hc:'#1a1416',cap:'#4a2338',top:'sobha',c1:'#7c2f4a',c2:'#8d93a3',pants:'#20242e',shoe:'#17151a',serious:1,brow:.03,cold:1,legs:.38,head:1.12,wide:.98,scale:1,slv:'#33262b'},
+ {id:'refat',name:'رفعت',nick:'الأستاذ',about:'أنيق ببدلته الرسمية، إيده قوية بالرمي وبحمل كثير، بس طوله بخليه يبيّن',sp:1.03,quiet:.85,hide:1.12,bag:6,strong:1,arm:1.45,stones:7,skin:'#c8925f',hc:'#c8925f',hair:'none',c1:'#1c2740',c2:'#8a1c2c',pants:'#1c2740',shoe:'#0f0d0d',legs:.44,scale:1.03,build:1}];
 const KH=i=>{const k=KIDS[i]||KIDS[0];return((k.legs||.36)*2+.86)*k.scale+.32};
 const G1=(a,b)=>{const k='cap'+a+','+b;return GEO[k]||(GEO[k]=new THREE.CapsuleGeometry(a,b,6,12))};
 const S1=(a=18,b=14)=>{const k='sp'+a+b;return GEO[k]||(GEO[k]=new THREE.SphereGeometry(1,a,b))};
@@ -113,7 +114,32 @@ function makeTata(){const jk=clothTex('tataJ',(g,w,h)=>{g.fillStyle='#1d2b4f';g.
  // طاقية نوم مقلّمة وشرّابة
  const st=['#3f7fb5','#f4f1e6'],cap=grp(0,.2,-.012);cap.rotation.x=-.12;hd.add(cap);cap.add(ms(GEO.band||(GEO.band=new THREE.TorusGeometry(.142,.026,10,30)),cm('#f4f1e6',1)));cap.children[0].rotation.x=Math.PI/2;let x=0,y=.0,z=0,a=0;g.cap=[];let par=cap;for(let i=0;i<9;i++){const r=.143*(1-i/10.2),n=grp(0,i?.042:0,0);n.rotation.set(i>2?-.14:0,0,i>2?.2:.03);const m=ms(cylGeo(r*.9,r*1.02,.064,22),cm(st[i%2],.95));n.add(m);par.add(n);par=n;g.cap.push(n)}par.add(ms(S1(14,10),cm('#c8302c',1),0,.06,0,.042));
  g.sib=beads(P.aR.h);const s=grp();s.add(ms(boxGeo(.1,.025,.27),cm('#c0392b'),0,0,.05),ms(boxGeo(.11,.045,.055),cm('#222'),0,.022,.08));s.position.set(0,-.1,.05);s.rotation.x=.9;P.aL.h.add(s);P.spine.add(ms(cylGeo(.155,.17,.2,26),cm('#1d2b4f'),0,-.05,0,1,1,.86));g.slip=s;s.visible=false;return g}
-function makeKid(i){const d=KIDS[i],th=d.top==='thobe',sb=d.top==='sobha',m=sb?clothTex('sobhaD',(g,w,h)=>{g.fillStyle='#20242e';g.fillRect(0,0,w,h);for(const x of[-32,w/2-32,w-32])tatreez(g,x,20,64,h-90,'#7c2f4a');tatreez(g,0,h-62,w,56,'#8d93a3');grain(g,w,h,8,rng(4))},512,512):th?thobe(3,d.c2,d.c1):kidTop(d),p=makePerson({...d,topMat:m,sleeve:th?cm(d.c2):d.slv?cm(d.slv,.95):d.top==='hoodie'?m:cm(d.c1),robe:sb?m:th?thobe(3):0,bare:d.top==='stripe'||d.top==='plain',hood:d.top==='hoodie',skirt:d.top==='dots'?m:0});p.kid=i;if(d.farwa)farwa(p);if(sb)sobha(p);return p}
+/* رفعت: بدلة رسمية وسكسوكة */
+function mkR(){const nv='#1c2740',jk=cm(nv,.72),jl=cm('#141c30',.5),wh=cm('#f7f5ef',.8),hr='#1d1512';
+ const g=makePerson({adult:1,scale:1.03,wide:1.02,skin:'#c8925f',hc:hr,hair:'none',brow:-.02,topMat:jk,sleeve:jk,pants:nv,serious:1,shoe:'#0f0d0d',legs:.44}),P=g.P,hd=P.head,tl=.52;
+ // قميص وكرافة وياقة البدلة، ملزوقين ع انحناء الصدر
+ const W2=1.02,R=y=>{const p=[[-.07,.136],[0,.142],[tl*.35,.128],[tl*.72,.15],[tl*.88,.142],[tl*.98,.085],[tl,.05]];for(let i=1;i<p.length;i++)if(y<=p[i][0]){const a=p[i-1],b=p[i],t=(y-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t}return .05};
+ const patch=(rows,off,m)=>{const v=[],ix=[];rows.forEach(([y,l,r],i)=>{const N=8;for(let k=0;k<=N;k++){const x=l+(r-l)*k/N,q=R(y),rx=q*1.18*W2,rz=q*.82*W2,c=Math.sqrt(Math.max(0,1-(x/rx)**2));v.push(x,y,rz*c+off+(y>.36?.011*Math.min(1,(y-.36)/.06):0))}if(i)for(let k=0;k<N;k++){const a=(i-1)*(N+1)+k,b=a+N+1;ix.push(a,a+1,b,b,a+1,b+1)}});const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(v,3));b.setIndex(ix);b.computeVertexNormals();const M=new THREE.Mesh(b,m);M.castShadow=false;return M};
+ const ds=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r,side:THREE.DoubleSide});
+ const ys=[.14,.19,.24,.29,.34,.39,.43,.47,.495],hw=y=>.004+(y-.14)*.21;
+ P.spine.add(patch(ys.map(y=>[y,-hw(y),hw(y)]),.004,ds('#f7f5ef',.8)));
+ const tw=y=>y<.2?.006+(y-.14)*.3:.025-(y-.2)*.04;P.spine.add(patch(ys.slice(0,8).map(y=>[y,-tw(y),tw(y)]),.0075,ds('#8a1c2c',.45)));
+ const kn=ms(S1(12,8),cm('#7a1626',.45),0,.462,.125,.02,.017,.013);P.spine.add(kn);
+ for(const s of[-1,1]){const lp=y=>{const k=(y-.14)/.35;return hw(y)+.012+.05*Math.sin(Math.PI*Math.min(1,k*.82+.1))};P.spine.add(patch(ys.map(y=>{const a=hw(y)*s,b=lp(y)*s;return s>0?[y,a,b]:[y,b,a]}),.0095,ds('#131b2e',.42)));
+  const c=ms(boxGeo(.052,.03,.012),wh,s*.034,.507,.07);c.rotation.set(-.55,s*.45,s*-.42);P.spine.add(c)}
+ for(const y of[.1,.03])P.spine.add(ms(S1(10,8),cm('#0c101c',.3),.006,y,R(y)*.82*W2+.004,.0095,.0095,.005));
+ const pk=ms(boxGeo(.042,.02,.006),wh,.088,.335,.098);pk.rotation.set(-.1,.62,.08);P.spine.add(pk);
+ P.spine.add(ms(cylGeo(.1405,.172,.24,30),jk,0,-.035,0,1.2,1,.86));
+ for(const A of[P.aL,P.aR])A.h.add(ms(cylGeo(.037,.037,.03,16),wh,0,.012,0));
+ // سكسوكة: شنب رفيع نازل ع الجوانب وموصول بذقن
+ const H=cm(hr,.95);for(const s of[-1,1]){const m=ms(S1(12,8),H,s*.021,.0935,.1385,.026,.0085,.011);m.rotation.z=s*-.2;const d=ms(G1(.0075,.034),H,s*.046,.067,.117);d.rotation.z=s*.12;hd.add(m,d)}
+ hd.add(ms(S1(18,12),H,0,.019,.094,.045,.03,.034),ms(S1(10,8),H,0,.05,.122,.009,.008,.007),ms(S1(14,10),H,0,.0,.098,.024,.024,.022));
+ // صلعة لامعة، وحواجب أتخن
+ hd.add(ms(S1(26,18),cm('#cd9966',.34),0,.151,-.004,.1285,.139,.135));
+ for(const s of[-1,1]){const b=ms(boxGeo(.054,.009,.012),H,s*.048,.181,.121);b.rotation.z=s*-.06;hd.add(b)}
+ return g}
+
+function makeKid(i){if(KIDS[i].build)return mkR();const d=KIDS[i],th=d.top==='thobe',sb=d.top==='sobha',m=sb?clothTex('sobhaD',(g,w,h)=>{g.fillStyle='#20242e';g.fillRect(0,0,w,h);for(const x of[-32,w/2-32,w-32])tatreez(g,x,20,64,h-90,'#7c2f4a');tatreez(g,0,h-62,w,56,'#8d93a3');grain(g,w,h,8,rng(4))},512,512):th?thobe(3,d.c2,d.c1):kidTop(d),p=makePerson({...d,topMat:m,sleeve:th?cm(d.c2):d.slv?cm(d.slv,.95):d.top==='hoodie'?m:cm(d.c1),robe:sb?m:th?thobe(3):0,bare:d.top==='stripe'||d.top==='plain',hood:d.top==='hoodie',skirt:d.top==='dots'?m:0});p.kid=i;if(d.farwa)farwa(p);if(sb)sobha(p);return p}
 
 const thobe=(k,base,col)=>clothTex('thobe'+k,(g,w,h)=>{const R=rng(9);g.fillStyle=base;g.fillRect(0,0,w,h);tatreez(g,0,h-100,w,70,col);tatreez(g,0,h-40,w,34,col);for(let i=0;i<=4;i++)tatreez(g,i*w/4-32,0,64,h-110,i%2?'#d99a2b':col);grain(g,w,h,10,R)},512,512);
 const GDEF={
