@@ -32,7 +32,7 @@ h1{font-size:clamp(34px,5vw,52px);text-shadow:0 3px 0 var(--red)}header .sp{flex
 header label{display:flex;align-items:center;gap:8px}#nm{width:130px;height:44px;background:var(--ink2);padding:0 12px;font-size:16px;user-select:text;-webkit-user-select:text}
 header .alt{white-space:nowrap;font-size:14px}
 #mw{grid-area:m;display:flex;flex-direction:column;gap:8px;min-height:0}
-#miss{display:flex;flex-direction:column;gap:8px;overflow:auto;scrollbar-width:none;padding:3px}
+#lvs{display:flex;gap:6px;flex:none;margin-bottom:7px}.lv{flex:1;min-width:0;min-height:48px;padding:4px 6px;background:var(--ink2);display:grid;align-content:center;justify-items:center;gap:2px}.lv b{font:400 15px/1.15 Lalezar,Cairo;text-align:center}.lv.on{background:var(--org);color:var(--ink)}.lv em{display:flex;gap:1px}#nxt{font-size:20px;margin-bottom:8px}#miss{display:flex;flex-direction:column;gap:8px;overflow:auto;scrollbar-width:none;padding:3px}
 .m{display:grid;grid-template-columns:96px 1fr;gap:10px;text-align:start;padding:0;background:var(--ink2);overflow:hidden;flex:none;align-items:center;min-height:82px}.m img{width:96px;height:100%;object-fit:cover;display:block}.m span{padding:6px 0 6px 8px}.m b{display:block;font:400 20px/1.15 Lalezar,Cairo}.m small{display:block;font-size:13px;line-height:1.35;color:var(--dim)}.m em{display:flex;gap:2px;margin-top:3px}
 .m.on{background:var(--red);box-shadow:0 0 0 3px var(--cream)}.m.on small{color:#ffe3d0}.m:disabled{cursor:default}
 #story{font-size:14px;line-height:1.5;color:var(--cream);background:#2a1015c4;padding:9px 12px;border-radius:10px}
@@ -50,7 +50,7 @@ header .alt{white-space:nowrap;font-size:14px}
 </style>
 <main id="lob">
  <header><h1>عفاريت الحارة</h1><div class="sp"></div><label><span>اسمك</span><input id="nm" maxlength="14" autocomplete="off" aria-label="اسمك"></label><button id="snd" class="alt">الصوت</button><button id="ql" class="alt">جودة عالية</button><button id="fs" class="alt">شاشة كاملة</button><button id="inv" class="alt">انسخ الرابط</button></header>
- <section id="mw" aria-label="المهمات"><div id="miss"></div><p id="story"></p></section>
+ <section id="mw" aria-label="المهمات"><div id="lvs" aria-label="مهمات المود"></div><div id="miss"></div><p id="story"></p></section>
  <section id="kb" aria-label="الشخصيات"><div id="ki"><div><div id="kn"></div><p id="kd"></p></div><div id="ks"></div></div><div id="kids"></div></section>
  <section id="tb"><div id="team"></div></section>
  <button id="go" class="go">يلا نلعب</button>
@@ -106,7 +106,7 @@ body.frz::after{content:'';position:fixed;inset:0;pointer-events:none;box-shadow
 </style>
 <div id="toast" role="status"></div>
 <div id="intro"><h2 id="inT"></h2><p id="inG"></p><ul id="inL"></ul></div>
-<div id="end" class="mod"><div><h2 id="endT"></h2><div id="endS"></div><div id="endR"></div><p id="endP"></p><button id="again" class="go">كمان مرة</button><p id="endW" hidden>بنستنى صاحب الغرفة يبلّش جولة جديدة</p><button id="back" class="alt">ارجع ع الحارة</button></div></div>
+<div id="end" class="mod"><div><h2 id="endT"></h2><div id="endS"></div><div id="endR"></div><p id="endP"></p><button id="nxt" class="go" hidden></button><button id="again" class="go">كمان مرة</button><p id="endW" hidden>بنستنى صاحب الغرفة يبلّش جولة جديدة</p><button id="back" class="alt">ارجع ع الحارة</button></div></div>
 <div id="menu" class="mod"><div><h2>استراحة</h2><button id="res" class="go">كمّل لعب</button><button id="snd2" class="alt">مستوى الصوت</button><button id="ql2" class="alt">جودة عالية</button><button id="quit" class="alt">اطلع من المهمة</button></div></div>
 <div id="vol" class="mod" style="z-index:7"><div><h2>الصوت</h2><label class="sl" for="vm"><span>الموسيقى</span><b id="vmN"></b></label><input id="vm" type="range" min="0" max="100" step="5"><label class="sl" for="vs"><span>المسبات والمؤثرات</span><b id="vsN"></b></label><input id="vs" type="range" min="0" max="100" step="5"><button id="mute" class="alt">اكتم كل الصوت</button><button id="volX" class="go">تمام</button></div></div>
 <div id="fade"></div>

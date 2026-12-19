@@ -117,6 +117,9 @@ function makeKid(i){const d=KIDS[i],th=d.top==='thobe',sb=d.top==='sobha',m=sb?c
 
 const thobe=(k,base,col)=>clothTex('thobe'+k,(g,w,h)=>{const R=rng(9);g.fillStyle=base;g.fillRect(0,0,w,h);tatreez(g,0,h-100,w,70,col);tatreez(g,0,h-40,w,34,col);for(let i=0;i<=4;i++)tatreez(g,i*w/4-32,0,64,h-110,i%2?'#d99a2b':col);grain(g,w,h,10,R)},512,512);
 const GDEF={
+ abu:()=>makePerson({adult:1,scale:.98,wide:1.16,skin:'#c08a5f',hc:'#efece4',hair:'agal',mus:1,beard:1,frown:1,brow:.3,c1:'#4f5b3a',robe:cm('#ddd2b8'),pants:'#ddd2b8',shoe:'#4a3018'}),
+ abd:()=>makePerson({adult:1,scale:1.05,wide:1,skin:'#c08556',hc:'#17100d',hair:'short',beard:1,frown:1,brow:.26,c1:'#2f6b8f',pants:'#2b3a55',shoe:'#e8e4da'}),
+ kan:()=>makePerson({adult:1,scale:.97,wide:1.06,skin:'#e0b08a',hc:'#333',hair:'scarf',scarfMat:cm('#d98a9a'),frown:1,brow:.2,c1:'#5a3f7a',robe:cm('#5a3f7a'),pants:'#5a3f7a',shoe:'#c0392b'}),
  um:()=>makePerson({adult:1,scale:.9,wide:1.25,skin:'#cf9d76',hc:'#ddd8cf',hair:'scarf',frown:1,brow:.25,topMat:thobe(1,'#1b1719','#c4242f'),sleeve:cm('#1b1719'),robe:thobe(1),pants:'#1b1719',shoe:'#6b3a2a'}),
  hajj:()=>makePerson({adult:1,scale:1,wide:1.12,skin:'#bf8558',hc:'#e4e0d8',hair:'agal',mus:1,frown:1,brow:.3,c1:'#4a4036',robe:cm('#b8ad96'),pants:'#b8ad96',shoe:'#3a2a1c'}),
  natoor:()=>makePerson({adult:1,scale:1.02,wide:1.05,skin:'#a8703f',hc:'#1c1512',hair:'agal',kufMat:MAT.kufRed,mus:1,frown:1,brow:.3,c1:'#4d5a3a',pants:'#3a3a32',shoe:'#2a1c12'}),
@@ -135,7 +138,7 @@ const GDEF={
  um2:()=>makePerson({adult:1,scale:.93,wide:1.3,skin:'#d8a47c',hc:'#333',hair:'scarf',scarfMat:cm('#7a4f8c'),frown:1,brow:.28,topMat:thobe(2,'#23406b','#e8c15a'),sleeve:cm('#23406b'),robe:thobe(2),pants:'#23406b',shoe:'#333'}),
  dog:()=>makeDog('#b98b56','#5a3d22'), dog2:()=>makeDog('#3a332e','#b5895a')};
 function makeGuard(kind){const g=GDEF[kind]();g.kind=kind;if(g.P){const h=g.P.aR.h;
-  if(kind==='um'||kind==='hajj'||kind==='mukhtar'||kind==='mudir'||kind==='um5'){const s=ms(cylGeo(.016,.02,.95,8),cm('#6b4526'),0,-.78,0);h.add(s);g.stick=s;if(kind==='um5')s.add(ms(boxGeo(.17,.2,.014),cm('#55565a',.5,{metalness:.5}),0,-.5,0))}
+  if(kind==='um'||kind==='hajj'||kind==='mukhtar'||kind==='mudir'||kind==='um5'||kind==='abu'){const s=ms(cylGeo(.016,.02,.95,8),cm('#6b4526'),0,-.78,0);h.add(s);g.stick=s;if(kind==='um5')s.add(ms(boxGeo(.17,.2,.014),cm('#55565a',.5,{metalness:.5}),0,-.5,0))}
   if(kind==='um2'||kind==='um'||kind==='um3'){const s=grp();s.add(ms(boxGeo(.09,.025,.24),cm('#c0392b'),0,0,.05),ms(boxGeo(.1,.04,.05),cm('#222'),0,.02,.08));g.P.aL.h.add(s);g.slip=s}
   if(kind==='natoor'){const t=ms(cylGeo(.028,.022,.17,10),cm('#222',.4),0,-.02,.02);t.rotation.x=1.5;h.add(t);const L=new THREE.SpotLight('#ffe7b0',260,24,.4,.5,1.3);L.position.set(0,0,.1);const tg=grp(0,-.9,6);h.add(L,tg);L.target=tg;g.torch=L;const cone=new THREE.Mesh(new THREE.ConeGeometry(2.6,7.5,24,1,true).translate(0,-3.75,0),new THREE.MeshBasicMaterial({color:'#ffe2a0',transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));cone.position.set(0,1.15,.35);cone.rotation.x=-Math.PI/2-.0+.1;g.add(cone);g.cone=cone}}
  return g}
