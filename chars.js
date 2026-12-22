@@ -143,6 +143,8 @@ function makeKid(i){if(KIDS[i].build)return mkR();const d=KIDS[i],th=d.top==='th
 
 const thobe=(k,base,col)=>clothTex('thobe'+k,(g,w,h)=>{const R=rng(9);g.fillStyle=base;g.fillRect(0,0,w,h);tatreez(g,0,h-100,w,70,col);tatreez(g,0,h-40,w,34,col);for(let i=0;i<=4;i++)tatreez(g,i*w/4-32,0,64,h-110,i%2?'#d99a2b':col);grain(g,w,h,10,R)},512,512);
 const GDEF={
+ samhan:()=>makeRider(),
+ akh:()=>makePerson({adult:1,scale:1.02,wide:1,skin:'#b07648',hc:'#1d150f',hair:'agal',beard:1,frown:1,brow:.25,c1:'#5a6b3a',robe:cm('#4a4a3e'),pants:'#3a3a30',shoe:'#2a1e14'}),
  baba:()=>makePerson({adult:1,scale:1,wide:1.14,skin:'#b98458',hc:'#2a1d16',hair:'short',mus:1,frown:1,brow:.3,c1:'#6f8fb0',pants:'#3a3a40',shoe:'#2a1a10',belly:1}),
  baba2:()=>makePerson({adult:1,scale:1.04,wide:1.02,skin:'#d2a27a',hc:'#5a5550',hair:'bald',mus:1,beard:1,glasses:1,frown:1,brow:.25,c1:'#c9b89a',pants:'#4a3a2a',shoe:'#1a1410'}),
  mama:()=>makePerson({adult:1,scale:.95,wide:1.12,skin:'#d9a882',hc:'#333',hair:'scarf',scarfMat:cm('#2f5a7a'),frown:1,brow:.25,c1:'#3a2a3a',robe:cm('#3a2a3a'),pants:'#3a2a3a',shoe:'#222'}),
@@ -167,8 +169,15 @@ const GDEF={
  um4:()=>makeMiq(), tata:()=>makeTata(),
  um2:()=>makePerson({adult:1,scale:.93,wide:1.3,skin:'#d8a47c',hc:'#333',hair:'scarf',scarfMat:cm('#7a4f8c'),frown:1,brow:.28,topMat:thobe(2,'#23406b','#e8c15a'),sleeve:cm('#23406b'),robe:thobe(2),pants:'#23406b',shoe:'#333'}),
  dog:()=>makeDog('#b98b56','#5a3d22'), dog2:()=>makeDog('#3a332e','#b5895a')};
+/* غنم وماعز وسخول */
+function makeSheep(goat,kid){const g=grp(),s=kid?.6:1,wool=goat?cm(kid?'#4a3a30':'#2a2420',.95):cm(kid?'#f7f3ea':'#e8e1cf',1),face=cm(goat?'#3a2e26':'#2a2220',.8),leg=cm(goat?'#3a2e26':'#3a3230',.8),b=grp(0,.42*s,0);g.add(b);
+ b.add(ms(S1(14,10),wool,0,0,0,.24*s,.2*s,.36*s));if(!goat)for(let i=0;i<7;i++)b.add(ms(S1(8,6),wool,(i%2?.1:-.1)*s,.12*s,(-.25+i*.08)*s,.11*s));
+ const h=grp(0,.12*s,.33*s);b.add(h);h.add(ms(S1(10,8),face,0,0,.08*s,.08*s,.09*s,.14*s));for(const e of[-1,1]){const ear=ms(S1(6,4),face,e*.09*s,.02*s,.02*s,.06*s,.02*s,.03*s);ear.rotation.z=e*.5;h.add(ear);if(goat&&!kid){const hr=ms(cylGeo(.004,.015,.14,5),cm('#8a7a60'),e*.04*s,.11*s,-.02*s);hr.rotation.x=-.6;h.add(hr)}h.add(ms(S1(6,5),cm('#111',.2),e*.05*s,.03*s,.15*s,.014*s))}
+ const L=[];for(const[x,z]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const l=grp(x*.12*s,.3*s,z*.2*s);l.add(ms(cylGeo(.028*s,.022*s,.3*s,6),leg,0,-.15*s,0));g.add(l);L.push(l)}
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true});g.sheep={b,h,L,kid};return g}
+function makeRider(){const p=makePerson({adult:1,scale:1,wide:1.05,skin:'#a66d42',hc:'#e9e4da',hair:'agal',mus:1,beard:1,frown:1,brow:.3,c1:'#6b5a44',robe:cm('#d8cdb4'),pants:'#d8cdb4',shoe:'#3a2a1c'}),d=makeDonkey();p.add(d);p.P.hipY+=.32;p.ride=d;return p}
 function makeGuard(kind){const g=GDEF[kind]();g.kind=kind;if(g.P){const h=g.P.aR.h;
-  if(kind==='um'||kind==='hajj'||kind==='mukhtar'||kind==='mudir'||kind==='um5'||kind==='abu'||kind==='baba'||kind==='baba2'){const s=ms(cylGeo(.016,.02,.95,8),cm('#6b4526'),0,-.78,0);h.add(s);g.stick=s;if(kind==='um5')s.add(ms(boxGeo(.17,.2,.014),cm('#55565a',.5,{metalness:.5}),0,-.5,0))}
+  if(kind==='um'||kind==='hajj'||kind==='mukhtar'||kind==='mudir'||kind==='um5'||kind==='abu'||kind==='baba'||kind==='baba2'||kind==='samhan'||kind==='akh'){const s=ms(cylGeo(.016,.02,.95,8),cm('#6b4526'),0,-.78,0);h.add(s);g.stick=s;if(kind==='um5')s.add(ms(boxGeo(.17,.2,.014),cm('#55565a',.5,{metalness:.5}),0,-.5,0))}
   if(kind==='um2'||kind==='um'||kind==='um3'){const s=grp();s.add(ms(boxGeo(.09,.025,.24),cm('#c0392b'),0,0,.05),ms(boxGeo(.1,.04,.05),cm('#222'),0,.02,.08));g.P.aL.h.add(s);g.slip=s}
   if(kind==='natoor'){const t=ms(cylGeo(.028,.022,.17,10),cm('#222',.4),0,-.02,.02);t.rotation.x=1.5;h.add(t);const L=new THREE.SpotLight('#ffe7b0',260,24,.4,.5,1.3);L.position.set(0,0,.1);const tg=grp(0,-.9,6);h.add(L,tg);L.target=tg;g.torch=L;const cone=new THREE.Mesh(new THREE.ConeGeometry(2.6,7.5,24,1,true).translate(0,-3.75,0),new THREE.MeshBasicMaterial({color:'#ffe2a0',transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));cone.position.set(0,1.15,.35);cone.rotation.x=-Math.PI/2-.0+.1;g.add(cone);g.cone=cone}}
  return g}
@@ -201,6 +210,7 @@ function animPerson(g,s,dt,t){const p=g.P,k=Math.min(1,dt*12),sp=s.sp||0;g.ph+=s
  if(s.act==='cheer'){const j=Math.abs(Math.sin(t*6+(g.kid||0)));hy+=j*.16;aL=aR=-2.7;zL=.3;zR=-.3;eL=eR=-.3*j;lL=lR=-j*.2;nL=nR=j*.5}
  if(s.act==='angry'){aR=-2.4+Math.sin(t*15)*.45;eR=-.5;aL=-.5;eL=-1.4;sx=.12}
  if(s.sit){hy=s.sit===2?.5/(g.o.scale||1)+.02:p.hipY-p.L*.95;lL=lR=-1.45;nL=nR=1.45;aL=aR=-.5;eL=eR=-.7;sx=.1;if(s.nap){hx=.5+Math.sin(t*1.4)*.08;sx=.2}}
+ if(g.ride){hy=p.hipY;lL=lR=-.3;nL=nR=.5;zL=.3;zR=-.3;sx=.05}
  if(g.baker){g.stick.visible=!s.sit;if(s.sit){const k=Math.sin(t*4.2);aL=aR=-.95+k*.12;eL=eR=-.75-k*.25;sx=.28+k*.07;hx=.12}}
  if(g.sib&&s.act!=='whack'&&s.act!=='angry'&&s.act!=='throw'&&s.act!=='hurt'&&!s.climb){aR=-.75+Math.sin(t*2.2)*.05;eR=-1.15+Math.sin(t*4.4)*.06}if(g.cap)for(let i=3;i<g.cap.length;i++)g.cap[i].rotation.z=.2+Math.sin(t*3+i*.5)*.03*(1+sp)
  if(g.stick&&!s.sit&&s.act!=='angry'&&s.act!=='throw'&&s.act!=='whack'&&!s.climb&&s.act!=='hurt'){aR=-.35+S*A*.3;eR=-.45;g.stick.rotation.x=.75-.0}

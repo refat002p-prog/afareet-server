@@ -22,6 +22,8 @@ const L_MIQ=[...L_ALL,"المعمول لسا سخن يا حرامية!", "تعا
 const L_TAB=[...L_ALL,"ريته سم الهاري!","ريته سم الهاري ع قلبك!","خبزي يا حرامية، خبزي!","الله يقطع هالإيد!","تعال ذوق المقحار!","من الفجر وأنا بعجن ولك!","يا مشحّر يا مسخّم!","بخبزك مع الرغيف!","روح خلّي أمك تخبزلك!","يا قليلين الأصل والتربية!","ريته سم الهاري!","ريته سم الهاري ع قلبك!","خبزي يا حرامية، خبزي!","الله يقطع هالإيد!","تعال ذوق المقحار!","من الفجر وأنا بعجن ولك!","يا مشحّر يا مسخّم!","بخبزك مع الرغيف!","روح خلّي أمك تخبزلك!","يا قليلين الأصل والتربية!",'ريته سم الهاري!'];
 const L_CALL=["هيهم هون! الحقوهم!","لفّوا عليهم من ورا!"],L_ABU=[...L_ALL,"يا أم العبد! هاتي العصاي!","وينك يا عبد؟ الحقهم!","والله لأكسّر العصاي عليكم!","ولك يا أزعر!"],L_ABD=[...L_ALL,"يابا هيهم هون!","سكّرت عليكم الطريق!","وين بدك تهرب مني ولك؟!","ولك يا أزعر!"],L_KAN=[...L_ALL,"يا عمتي! الولاد بالحوش!","الغسيل لسا مبلول ولك!","يا عبد! امسكهم!","يا قليل التربية!"];
 const L_BAB=[...L_ALL,"قرو أهل يعبد وإجعلهم ما قرو!","قرو أهل يعبد وإجعلهم ما قرو!","سقطت يا حمار؟!","خمسين بالرياضيات ولك؟!","وين الشهادة؟ فرجيني إياها!","والله لأكسّر راسك!","تعال هون يا فاشل!","ابن الجيران جاب تسعين وإنت؟!","من اليوم ما في طلعة من الدار!","يا قليل التربية!"],L_MAM=[...L_ALL,"قرو أهل يعبد وإجعلهم ما قرو!","سقطت يا حمار؟!","وين الشهادة؟ فرجيني إياها!","تعال هون يا فاشل!","جبتلي العار يا مقصوف!","وجهي وين بدي أحطه من الناس؟!","استنى عليّ بالشبشب!","من اليوم ما في طلعة من الدار!"];
+const HILLS=(x,z)=>{const m=Math.max(Math.abs(x),Math.abs(z)),f=clamp((44-m)/8,0,1);return f*(1.7*Math.sin(x*.075+.4)*Math.cos(z*.06)+.8*Math.sin(z*.11+1)-.5)};
+const L_SAM=[...L_ALL,"تَع تي لَهدةِ!","تَع تي لَهدةِ!","ولك يا حرامي الغنم!","هات السخل ولك!","عليه يا جعيري! عليه!","والله لأفلت عليك الكلاب!","هاي غنم حلال ولك!","يا قليل الأصل يا سرّاق!"],L_AKH=[...L_ALL,"يا سمحان! في حرامية!","رجّع السخل يا مقصوف!","عليه يا جعيري!","لفّ عليه يا سمحان!","ولك يا حرامي الغنم!","تَع تي لَهدةِ!"];
 const L_HIT=["آخ يا راسي!", "آي! مين رمى؟!", "فقستلي راسي يا أزعر!", "حجر ولك؟! استنى عليّ!", "يا ويلك مني!"];
 const MISSIONS=[
 {id:'hosh',title:'حوش أم العبد',when:'العصر',need:12,limit:480,verb:'اقطف',unit:'حبّة',goal:'عبّوا السلة برتقال وتين',base:'سلة الشباب',
@@ -342,7 +344,7 @@ const MISSIONS=[
  story:'طاطا ماشي بالشارع بطاقية النوم وبسبّح بسبحته. امشوا وراه وانكزوه من ظهره. بس لما يلف وجهه جمّدوا، اللي بتحرّك بوكل شبشب.',
  tips:['لما يوقف ويهدّي، وقّف قبله','الركض بتأخر وقفته، امشِ لما تقرّب','بعد ما تنكزه بلف فورًا، وبعدها بسرّع، الحقوه'],
  env:{ground:'#b8ab8c',top:'#3588d6',hor:'#f0ead6',sunC:'#fff0cf',sun:[.45,.75,.5],sunI:3.9,hemi:['#d9eaff','#b8a582',1.45],fog:['#e6e2d2',.005],seed:83,cloud:.42},
- build(w){const g=w.g;patches(w,-50,-50,50,50,220,['#9d9a6a','#c8bb98','#8f9a5c'],4,.35);const L=[[-31,-15],[31,-15],[31,15],[-31,15],[-31,-15]];road(w,L,9.6,'#cfc8b8');road(w,L,7.4,'#615f62');g.strokeStyle='#f1ead6';g.lineWidth=.16;g.setLineDash([2,1.6]);g.beginPath();L.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([]);for(const[x,z,v]of[[-14,-15,0],[14,15,0],[-31,0,1],[31,0,1]])for(let i=0;i<7;i++){g.fillStyle='#f1ead6';v?g.fillRect(x-3.4+i*1,z-1.3,.5,2.6):g.fillRect(x-1.3,z-3.4+i*1,2.6,.5)}
+ build(w){w.hf=HILLS;const g=w.g;patches(w,-50,-50,50,50,220,['#9d9a6a','#c8bb98','#8f9a5c'],4,.35);const L=[[-31,-15],[31,-15],[31,15],[-31,15],[-31,-15]];road(w,L,9.6,'#cfc8b8');road(w,L,7.4,'#615f62');g.strokeStyle='#f1ead6';g.lineWidth=.16;g.setLineDash([2,1.6]);g.beginPath();L.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([]);for(const[x,z,v]of[[-14,-15,0],[14,15,0],[-31,0,1],[31,0,1]])for(let i=0;i<7;i++){g.fillStyle='#f1ead6';v?g.fillRect(x-3.4+i*1,z-1.3,.5,2.6):g.fillRect(x-1.3,z-3.4+i*1,2.6,.5)}
   w.tataPath=L.slice(0,4);
   const ho=(x,z,a,b,f,r,o={})=>w.house({x,z,w:a,d:b,fl:f,ry:r,door:DOORC[(x*3+z+900)%6|0],shut:DOORC[(x+z*5+900)%6|0],...o});
   // البيوت جوّا الدوّار
@@ -361,6 +363,18 @@ const MISSIONS=[
  place:{m:'cert',name:'الشهادة',at:[[-28.75,-23.2],[-26.2,-18.4],[-17.25,-23.2],[-19.8,-18.4],[17.25,-23.2],[28.75,-23.2],[31.2,-18.4],[5.75,-20.2]]},
  env:{ground:'#c3b189',top:'#4a8fd0',hor:'#f2e6d0',sunC:'#ffe2b0',sun:[.62,.5,.5],sunI:3.5,hemi:['#d9eaff','#bda98a',1.4],fog:['#e6e2d6',.0055],seed:43,cloud:.5},
  build(w){bigSchool(w,2)}
+},
+{id:'ghanam',title:'غنم سمحان',when:'الصبح بدري',need:6,limit:480,verb:'خذ',unit:'سخول',goal:'اسرقوا 6 سخول من قطيع سمحان وخبّوهم بالحاكورة',base:'الحاكورة',herd:1,
+ story:'سمحان الراعي راكب ع حماره، وأخوه حمدان ماشي ورا القطيع، والكلبين الجعيريات بلفّوا حوالين الغنم. القطيع طالع نازل بالشارع بين البيوت، والسخول الصغار بالنص. اسحبوا السخول بدون ما يحسّوا.',
+ tips:['لما القطيع يوقف يرعى، الرعيان بهدوا شوي','السخل بماعي وهو معك، اهرب بسرعة','لا تركض جنب الغنم، بفزعوا وبفضحوك'],
+ env:{ground:'#a89c78',top:'#4f8fd2',hor:'#f6e2c4',sunC:'#ffdcae',sun:[-.62,.42,.55],sunI:3.6,hemi:['#d6e6ff','#b0a07c',1.45],fog:['#efe0c8',.0062],seed:131,cloud:.4},
+ build(w){MISSIONS.find(m=>m.id==='tata').build(w);const L=w.herdPath=w.tataPath;w.tataPath=null;road(w,[...L,L[0]],7.6,'#a8916a');
+  for(const[x,z]of[[-25.4,21],[-24.2,21.9],[-25.9,22.7]])w.box('cloth',1,.5,.6,x,0,z,{tint:'#d9b65a',col:1});w.box('stone',2.2,.45,.6,-19.6,0,21,{tint:'#9a9488',col:1});w.box('paint',2,.05,.45,-19.6,.38,21,{tint:'#4f7f9a'});
+  w.items=[];for(let i=0;i<8;i++)w.items.push({k:'lamb',v:i%3===1?1:0,x:0,y:0,z:0,label:'خذ السخل'});
+  w.spawn=[-22.5,22.4,Math.PI];w.baseP={x:-22.5,z:24.6,r:2.6};const lb=w.lobby;lb.cam[1]+=w.hf(lb.cam[0],lb.cam[2]);lb.look[1]+=w.hf(lb.look[0],lb.look[2]);
+  const G=(kind,name,herd,o)=>({kind,name,x:0,z:-15,herd,route:[[0,-15,1]],...o});
+  w.guards=[G('samhan','سمحان','front',{sp:1.1,ch:4.35,range:15,fov:1.25,hear:.9,ride:1,lines:L_SAM}),G('akh','حمدان أخو سمحان','back',{sp:1.15,ch:4.15,range:13,fov:1.15,hear:.9,lines:L_AKH}),
+   G('dog','الجعيري','left',{sp:1.3,ch:4.75,range:9,fov:1.6,hear:1.6,dog:1,lines:['هو هو هو!']}),G('dog2','الجعيرية','right',{sp:1.3,ch:4.7,range:9,fov:1.6,hear:1.6,dog:1,lines:['هو هو هو!']})]}
 }];
 /* مدرسة الطرم من جوّا: ممر، 11 غرفة، وساحة */
 function bigSchool(w,cls){const g=w.g;patches(w,-50,-50,50,50,220,['#b39c70','#d2c19a','#a8a066'],4,.35);g.fillStyle='#b9b2a2';g.fillRect(-34.5,-2.5,69,36);patches(w,-34,-2,34,33,260,['#a39c8c','#cfc8b8','#938c7c'],2,.3);g.fillStyle='#86a9c4';g.fillRect(-26,9,16,20);g.fillStyle='#b98278';for(const[z,a]of[[9,0],[29,Math.PI]]){g.beginPath();g.arc(-18,z,3.4,a,a+Math.PI);g.fill()}g.beginPath();g.arc(-18,19,2.2,0,TAU);g.fill();{const RR=rng(17);for(let i=0;i<220;i++){g.fillStyle=['#c0392b','#2f8f4a','#e0b030','#3a6fb0'][i%4];g.fillRect(-32+RR()*64,-1+RR()*33,.38,.09)}}g.strokeStyle='#f5f0e0';g.lineWidth=.13;for(const[z,a]of[[9,0],[29,Math.PI]]){g.beginPath();g.arc(-18,z,3.4,a,a+Math.PI);g.stroke()}g.strokeRect(-26,9,16,20);g.beginPath();g.moveTo(-26,19);g.lineTo(-10,19);g.stroke();g.beginPath();g.arc(-18,19,2.2,0,TAU);g.stroke();for(let i=0;i<6;i++){g.beginPath();g.moveTo(-6+i*2.4,3.5);g.lineTo(-6+i*2.4,8);g.stroke()}g.fillStyle='#9a9384';g.fillRect(-3,-2.6,6,8);
@@ -452,7 +466,8 @@ const NM=MISSIONS.length;
  maamoul:[col('صواني العيد','tray','صينية',6,15,[-1,-6],'صواني'),run('ليلة المقلاية','الست مقلاية وأهلها',90)],
  tabun:[col('أكياس الزعتر','zaatar','كيس زعتر',7,17,[0,-5],'أكياس زعتر'),brk('خربنا البيت',9)],
  shahada:[run('الأهالي كلهم وراكم','الأهالي',90,{place:null}),hit('ارموا ع الأهالي','الأهالي',6,{place:null})],
+ ghanam:[run('الجعيريات وراكم','الكلاب وسمحان',80,{place:null}),hit('ارموا ع سمحان وأخوه','سمحان وأخوه',6,{place:null})],
  tata:[{mt:'طاطا مستعجل',goal:'طاطا ماشي أسرع، انكزوه 9 مرات',need:9,limit:420,gsp:1.28},{mt:'خرز المسبحة',goal:'انقطعت مسبحة طاطا، لمّوا 8 خرزات من وراه',need:8,unit:'خرزات',verb:'لم',limit:360,noPoke:1,tips:['لا تمد إيدك ع الخرزة وهو لافّ','المسبحة مفروطة ع الشارع كله'],place:{m:'bead',name:'الخرزة',verb:'لم',act:1,at:[[-12,-14],[3,-16.2],[17,-14.2],[30,-13.6],[31.8,0],[29.6,14],[14,16],[-3,14],[-19,15.8],[-31.6,3]]}}]};
- const L1={hosh:'البرتقال والتين',jaras:'رن واهرب',batikh:'البطيخ',taba:'رجّع الطابة',samir:'نفّس العجال',mudir:'دق واهرب',tabshoura:'طبشورة ع الأستاذ',jaj:'حرامية الجاج',baqala:'الشيبس والبوظة',maamoul:'المعمول السخن',tabun:'الخبز السخن',tata:'انكز طاطا',shahada:'استلام الشهادات'};
+ const L1={hosh:'البرتقال والتين',jaras:'رن واهرب',batikh:'البطيخ',taba:'رجّع الطابة',samir:'نفّس العجال',mudir:'دق واهرب',tabshoura:'طبشورة ع الأستاذ',jaj:'حرامية الجاج',baqala:'الشيبس والبوظة',maamoul:'المعمول السخن',tabun:'الخبز السخن',tata:'انكز طاطا',shahada:'استلام الشهادات',ghanam:'سخول سمحان'};
  for(let i=0;i<NM;i++){MISSIONS[i].b=i;MISSIONS[i].lv=0;MISSIONS[i].mt=L1[MISSIONS[i].id]}
  for(const lv of[1,2])for(let i=0;i<NM;i++){const b=MISSIONS[i],v=V[b.id][lv-1],o={...b,lv};if(!v.fast&&b.id!=='tabshoura'&&!(b.tata&&!v.noPoke))for(const k of['bells','acts','escape','heavy','hens'])delete o[k];Object.assign(o,v);o.goal=o.goal.replace('BASE',b.base);MISSIONS.push(o)}})();
